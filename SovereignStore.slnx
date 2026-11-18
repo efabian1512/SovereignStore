@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SovereignStore.Api/SovereignStore.Api.csproj" />
+  <Project Path="SovereignStore.Application/SovereignStore.Application.csproj" />
+  <Project Path="SovereignStore.Domain/SovereignStore.Domain.csproj" />
+  <Project Path="SovereignStore.Infrastructure/SovereignStore.Infrastructure.csproj" />
+</Solution>

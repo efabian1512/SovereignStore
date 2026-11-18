@@ -1,0 +1,20 @@
+
+@SovereignStore.Api_HostAddress = https://localhost:7212
+
+POST {{SovereignStore.Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Sovereign Pencil",
+  "stock": 65,
+  "price": 6.00
+}
+
+###
+
+GET {{SovereignStore.Api_HostAddress}}/api/products
+Accept: application/json
+
+###
+GET {{SovereignStore.Api_HostAddress}}/api/products/FB9F5F12-D077-4CF2-9F20-79023870EA00
+Accept: application/json
