@@ -20,6 +20,11 @@ namespace SovereignStore.Application.Products.Commands.CreateProduct
 
             RuleFor(p => p.Stock)
            .GreaterThanOrEqualTo(0).WithMessage("Stock cannot be negative.");
+
+            RuleFor(p => p.CategoryId)
+                .NotEqual(Guid.Empty)
+                .When(p => p.CategoryId.HasValue)
+                .WithMessage("CategoryId cannot be an empty GUID.");
         }
     }
 }
