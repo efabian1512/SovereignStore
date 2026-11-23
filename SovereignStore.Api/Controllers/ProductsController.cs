@@ -1,11 +1,8 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using SovereignStore.Application.Products.Commands;
 using SovereignStore.Application.Products.Commands.DeleteProduct;
 using SovereignStore.Application.Products.Commands.UpdateProduct;
-using SovereignStore.Application.Products.DTOs;
 using SovereignStore.Application.Products.Queries;
 
 namespace SovereignStore.Api.Controllers
@@ -58,7 +55,7 @@ namespace SovereignStore.Api.Controllers
         [HttpPut("{productId:guid}")]
         public async Task<IActionResult> Update(Guid productId, UpdateProductRequest request, CancellationToken cancellationToken)
         {
-            var command = new UpdateProductCommand(productId, request.Name, request.Price, request.Stock);
+            var command = new UpdateProductCommand(productId, request.Name, request.Price, request.Stock, request.CategoryId);
             var result = await _sender.Send(command, cancellationToken);
 
             if (!result)

@@ -7,7 +7,7 @@ using SovereignStore.Application.Common;
 
 namespace SovereignStore.Application.Products.Queries;
 
-public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, ProductDto?>
+public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, ProductDto>
 {
 
     private readonly IAppDbContext _context;
@@ -17,12 +17,18 @@ public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, P
         _context = context;
     }
 
-    public async Task<ProductDto?> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
+    public async Task<ProductDto> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
     {
         var product = await _context.Products
              .AsNoTracking()
              .Where(p => p.Id == request.Id)
-             .Select(p => new ProductDto(p.Id, p.Name, p.Price, p.Stock))
+             .Select(p => new ProductDto(
+                 p.Id,
+                 p.Name,
+                 p.Price,
+                 p.Stock,
+                 p.CategoryId,
+                 p.Category != null ? p.Category.Name : null))
              .FirstOrDefaultAsync(cancellationToken);
 
         if (product is null)

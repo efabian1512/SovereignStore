@@ -44,7 +44,14 @@ public class GetProductWithPaginationHandler : IRequestHandler<GetProductsWithPa
         };
 
         // 4. Project Entity directly to ProductDto matching your constructor pattern
-        var projectedQuery = query.Select(p => new ProductDto(p.Id, p.Name, p.Price, p.Stock));
+        var projectedQuery = query.Select(p => new ProductDto(
+            p.Id, 
+            p.Name, 
+            p.Price, 
+            p.Stock,
+            p.CategoryId,
+            p.Category != null ? p.Category.Name : null
+            ));
 
         // 5. Execute pagination using PagedList<T>.CreateAsync
         return await PagedList<ProductDto>.CreateAsync(
