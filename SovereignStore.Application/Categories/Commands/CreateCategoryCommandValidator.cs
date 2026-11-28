@@ -11,6 +11,6 @@ public class CreateCategoryCommandValidator : AbstractValidator<CreateCategoryCo
             .MaximumLength(100).WithMessage("Category name must not exceed 100 characters.");
 
         RuleFor(c => c.Description)
-            .MaximumLength(500).WithMessage("Description must not exceeed 500 characters");
+            .MaximumLength(500).WithMessage("Description must not exceed 500 characters");
     }
 }

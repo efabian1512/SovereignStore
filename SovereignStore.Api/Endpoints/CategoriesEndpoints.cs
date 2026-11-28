@@ -35,7 +35,7 @@ namespace SovereignStore.Api.Endpoints
             })
               .WithName("GetCategoryById")
               .Produces<CategoryDto>(StatusCodes.Status200OK)
-              .ProducesProblem(StatusCodes.Status404NotFound); ;
+              .ProducesProblem(StatusCodes.Status404NotFound);
 
             app.MapPut("api/categories/{id:guid}", async (Guid id, UpdateCategoryRequest request, ISender sender, CancellationToken cancellationToken) =>
             {
@@ -58,7 +58,8 @@ namespace SovereignStore.Api.Endpoints
             })
             .WithName("DeleteCategory")
             .Produces(StatusCodes.Status204NoContent)
-            .Produces(StatusCodes.Status404NotFound);
+            .Produces(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
 
             return app;
         }

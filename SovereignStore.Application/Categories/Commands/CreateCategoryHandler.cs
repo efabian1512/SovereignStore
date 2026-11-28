@@ -1,12 +1,11 @@
 ﻿using MediatR;
-using SovereignStore.Application.Categories.Commands;
 using SovereignStore.Application.Common.Interfaces;
 using SovereignStore.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace SovereignStore.Application.Categories
+namespace SovereignStore.Application.Categories.Commands
 {
     public class CreateCategoryHandler : IRequestHandler<CreateCategoryCommand, Guid>
     {

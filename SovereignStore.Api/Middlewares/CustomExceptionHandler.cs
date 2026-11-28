@@ -50,6 +50,13 @@ namespace SovereignStore.Api.Middlewares
                null
                ),
 
+               ConflictException conflictEx => (
+                StatusCodes.Status409Conflict,
+                "Conflict",
+                conflictEx.Message,
+                null
+               ),
+
                 _ => (
                 StatusCodes.Status500InternalServerError,
                 "Server Error",

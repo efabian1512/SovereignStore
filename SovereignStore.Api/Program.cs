@@ -3,7 +3,6 @@ using SovereignStore.Api.Endpoints;
 using SovereignStore.Api.Middlewares;
 using SovereignStore.Application;
 using SovereignStore.Application.Common.Interfaces;
-using SovereignStore.Application.Products.Commands;
 using SovereignStore.Infrastructure;
 using SovereignStore.Infrastructure.Persistence;
 
@@ -14,9 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 // Register MediatR by scanning the Application assembly
-//builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(SovereignStore.Application.AssemblyReference).Assembly));
 builder.Services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
-//builder.Services.AddScoped<CreateProductCommand>;
 
 builder.Services.AddExceptionHandler<CustomExceptionHandler>();
 builder.Services.AddProblemDetails();
