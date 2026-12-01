@@ -1,9 +1,8 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using SovereignStore.Application.Common.Interfaces;
-using SovereignStore.Application.Queries;
 
-namespace SovereignStore.Application.Queries;
+namespace SovereignStore.Application.Categories.Queries;
 
 public record GetCategoriesQuery : IRequest<List<CategoryDto>>;
 public class GetCategoriesHandler : IRequestHandler<GetCategoriesQuery, List<CategoryDto>>

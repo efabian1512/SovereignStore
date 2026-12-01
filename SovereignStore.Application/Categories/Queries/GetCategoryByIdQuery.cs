@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace SovereignStore.Application.Queries;
+namespace SovereignStore.Application.Categories.Queries;
 
 public record GetCategoryByIdQuery(Guid Id) : IRequest<CategoryDto>;
 public class GetCategoryByIdHandler : IRequestHandler<GetCategoryByIdQuery, CategoryDto>

@@ -39,8 +39,6 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
                 throw new NotFoundException(nameof(Product), item.ProductId);
             }
 
-            product.UpdateStock(-item.Quantity);
-
             // Always use product.Name and product.Price from the DB (never trust client prices)
             order.AddItem(product, item.Quantity);
         }

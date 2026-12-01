@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using SovereignStore.Application;
 using SovereignStore.Application.Categories.Commands;
-using SovereignStore.Application.Queries;
+using SovereignStore.Application.Categories.Queries;
 
 namespace SovereignStore.Api.Endpoints
 {
