@@ -39,6 +39,8 @@ app.UseHttpsRedirection();
 
 app.MapCategoryEndpoints();
 
+app.MapOrderEndpoints();
+
 app.MapControllers();
 
 var summaries = new[]

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace SovereignStore.Application.Common
+﻿namespace SovereignStore.Application.Common
 {
     public class NotFoundException : Exception
     {

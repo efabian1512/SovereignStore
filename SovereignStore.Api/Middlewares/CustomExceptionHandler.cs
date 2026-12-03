@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using SovereignStore.Application.Common;
+using System.Text.Json;
 
 namespace SovereignStore.Api.Middlewares
 {
@@ -43,19 +44,26 @@ namespace SovereignStore.Api.Middlewares
                 null
                 ),
 
-               ArgumentException argumentEx => (
-               StatusCodes.Status400BadRequest,
-               "Bad Request",
-               argumentEx.Message,
-               null
-               ),
-
-               ConflictException conflictEx => (
-                StatusCodes.Status409Conflict,
-                "Conflict",
-                conflictEx.Message,
+                ArgumentException argumentEx => (
+                StatusCodes.Status400BadRequest,
+                "Bad Request",
+                argumentEx.Message,
                 null
-               ),
+                ),
+
+                ConflictException conflictEx => (
+                 StatusCodes.Status409Conflict,
+                 "Conflict",
+                 conflictEx.Message,
+                 null
+                ),
+
+                FormatException or JsonException or BadHttpRequestException => (
+                StatusCodes.Status400BadRequest,
+                "Bad Request",
+                "The request payload is invalid or contains malformed data.",
+                null
+                ),
 
                 _ => (
                 StatusCodes.Status500InternalServerError,
