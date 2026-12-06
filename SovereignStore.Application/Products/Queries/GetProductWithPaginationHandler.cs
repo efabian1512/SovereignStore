@@ -3,9 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using SovereignStore.Application.Common.Interfaces; // Or your IApplicationDbContext location
 using SovereignStore.Application.Common.Models;
 using SovereignStore.Application.Products.DTOs;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
+
 namespace SovereignStore.Application.Products.Queries;
 
 public class GetProductWithPaginationHandler : IRequestHandler<GetProductsWithPaginationQuery, PagedList<ProductDto>>

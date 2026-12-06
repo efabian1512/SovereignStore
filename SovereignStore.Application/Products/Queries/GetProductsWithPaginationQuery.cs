@@ -1,9 +1,6 @@
 ﻿using MediatR;
 using SovereignStore.Application.Common.Models;
 using SovereignStore.Application.Products.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SovereignStore.Application.Products.Queries;
 
