@@ -58,6 +58,13 @@ namespace SovereignStore.Api.Middlewares
                  null
                 ),
 
+                InvalidOperationException invalidOpEx => (
+                StatusCodes.Status409Conflict,
+                "Invalid Operation",
+                invalidOpEx.Message,
+                null
+                ),
+
                 FormatException or JsonException or BadHttpRequestException => (
                 StatusCodes.Status400BadRequest,
                 "Bad Request",

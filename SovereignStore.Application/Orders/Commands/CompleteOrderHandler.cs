@@ -1,10 +1,8 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using SovereignStore.Application.Common;
 using SovereignStore.Application.Common.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
+using SovereignStore.Domain.Entities;
 namespace SovereignStore.Application.Orders.Commands;
 
 public class CompleteOrderHandler : IRequestHandler<CompleteOrderCommand>
@@ -20,11 +18,11 @@ public class CompleteOrderHandler : IRequestHandler<CompleteOrderCommand>
     {
         var order = await _context.Orders
               .Include(o => o.Items)
-              .FirstOrDefaultAsync(o => o.Id == request.OrderId, cancellationToken);
+              .FirstOrDefaultAsync(o => o.Id == request.orderId, cancellationToken);
 
         if(order is null)
         {
-            throw new KeyNotFoundException($"Order with ID '{request.OrderId}' was not found");
+           throw new NotFoundException(nameof(Order), request.orderId);
         }
 
         order.Complete();

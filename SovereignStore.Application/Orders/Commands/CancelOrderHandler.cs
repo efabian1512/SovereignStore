@@ -1,6 +1,8 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using SovereignStore.Application.Common;
 using SovereignStore.Application.Common.Interfaces;
+using SovereignStore.Domain.Entities;
 
 namespace SovereignStore.Application.Orders.Commands;
 
@@ -21,7 +23,7 @@ public class CancelOrderHandler : IRequestHandler<CancelOrderCommand>
 
         if (order is null)
         {
-            throw new KeyNotFoundException($"Order with ID '{request.orderId}' was not found.");
+            throw new NotFoundException(nameof(Order), request.orderId);
         }
 
         var productIds = order.Items

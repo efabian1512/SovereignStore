@@ -75,10 +75,15 @@ public class Order
 
     public void Cancel(IEnumerable<Product> products)
     {
-       if (Status == OrderStatus.Cancelled)
-       {
+        if (Status == OrderStatus.Cancelled)
+        {
             return;
-       }
+        }
+
+        if(Status == OrderStatus.Completed)
+        {
+            throw new InvalidOperationException("Cannot cancel a completed order.");
+        }
 
         var productMap = products.ToDictionary(p => p.Id);
         foreach(var item in _items)
