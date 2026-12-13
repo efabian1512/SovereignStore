@@ -3,6 +3,7 @@
     <File Path="PROJECT_STATUS.md" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/SovereignStore.Application.Tests/SovereignStore.Application.Tests.csproj" />
     <Project Path="tests/SovereignStore.Domain.Tests/SovereignStore.Domain.Tests.csproj" />
   </Folder>
   <Project Path="SovereignStore.Api/SovereignStore.Api.csproj" />

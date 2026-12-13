@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using SovereignStore.Domain.Interfaces;
 using SovereignStore.Domain.Entities;
 using SovereignStore.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
