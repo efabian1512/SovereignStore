@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace SovereignStore.Domain.Entities;
+﻿namespace SovereignStore.Domain.Entities;
 
 public class Category
 {

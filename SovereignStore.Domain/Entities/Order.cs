@@ -13,6 +13,8 @@ public class Order
     public decimal TotalAmount { get; private set; }
     public string? Notes { get; private set; }
 
+    public Guid? UserId { get; private set; }
+
     private readonly List<OrderItem> _items = new();
     public IReadOnlyCollection<OrderItem> Items => _items.AsReadOnly();
 
@@ -70,7 +72,7 @@ public class Order
             throw new InvalidOperationException("Cannot complete a cancelled order.");
         }
 
-        Status = OrderStatus.Completed;       
+        Status = OrderStatus.Completed;
     }
 
     public void Cancel(IEnumerable<Product> products)
@@ -80,21 +82,41 @@ public class Order
             return;
         }
 
-        if(Status == OrderStatus.Completed)
+        if (Status == OrderStatus.Completed)
         {
             throw new InvalidOperationException("Cannot cancel a completed order.");
         }
 
         var productMap = products.ToDictionary(p => p.Id);
-        foreach(var item in _items)
+        foreach (var item in _items)
         {
-            if(productMap.TryGetValue(item.ProductId, out var product))
+            if (productMap.TryGetValue(item.ProductId, out var product))
             {
                 product.UpdateStock(item.Quantity);
             }
         }
 
         Status = OrderStatus.Cancelled;
+    }
+
+    public void AssignUser(Guid userId)
+    {
+        if (userId == Guid.Empty)
+        {
+            throw new ArgumentException("User cannot be empty", nameof(userId));
+        }
+
+        if (Status != OrderStatus.Pending)
+        {
+            throw new InvalidOperationException("User can only be assigned to pending orders.");
+        }
+
+        if (UserId.HasValue && UserId.Value != userId)
+        {
+            throw new InvalidOperationException("Order is already assigned to a different user.");
+        }
+
+        UserId = userId;
     }
 
     private void RecalculateTotal()

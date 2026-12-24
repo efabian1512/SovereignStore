@@ -1,8 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SovereignStore.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SovereignStore.Application.Common.Interfaces;
 
@@ -12,6 +9,7 @@ public interface IAppDbContext
     DbSet<Category> Categories { get; }
     DbSet<Order> Orders { get; }
     DbSet<OrderItem> OrderItems { get; }
+    DbSet<User> Users {  get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
